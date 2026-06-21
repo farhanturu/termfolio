@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>paong — developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="prompt-symbol">~/</span>
+      <span class="brand-name">paong</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active" data-section="home">~</a>
+      <a href="#about" class="nav-link" data-section="about">about</a>
+      <a href="#projects" class="nav-link" data-section="projects">projects</a>
+      <a href="#skills" class="nav-link" data-section="skills">skills</a>
+      <a href="#contact" class="nav-link" data-section="contact">contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">zsh — 80x24</span>
+          </div>
+          <div class="terminal-body">
+            <div class="typing-line">
+              <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
+              <span class="command" id="hero-command"></span>
+              <span class="cursor">█</span>
+            </div>
+            <div class="output" id="hero-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-header">
+        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
+        <span class="command">cat about.md</span>
+      </div>
+      <div class="content-block">
+        <div class="markdown-render">
+          <h1 class="md-h1">About Me</h1>
+          <p class="md-p">Full-stack developer who builds tools that matter.</p>
+          <p class="md-p">I create AI agents, browser automation systems, and developer tools. Currently building <strong>PinchTab</strong> — a token-efficient browser control server for AI agents.</p>
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-label">Location</div>
+              <div class="info-value">Indonesia 🇮🇩</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Focus</div>
+              <div class="info-value">AI × Systems</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Stack</div>
+              <div class="info-value">Go, TypeScript, Python</div>
+            </div>
+            <div class="info-card">
+              <div class="info-label">Status</div>
+              <div class="info-value status-active">● Building</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
+        <span class="command">ls -la projects/</span>
+      </div>
+      <div class="projects-grid">
+        <a href="https://github.com/pinchtab/pinchtab" target="_blank" class="project-card">
+          <div class="project-icon">🦀</div>
+          <div class="project-info">
+            <h3 class="project-name">pinchtab</h3>
+            <p class="project-desc">Browser control server for AI agents. Token-efficient, headless/headed, multi-instance.</p>
+            <div class="project-tags">
+              <span class="tag">Go</span>
+              <span class="tag">React</span>
+              <span class="tag">Chrome</span>
+            </div>
+          </div>
+          <div class="project-stars">9.3k ★</div>
+        </a>
+        <a href="#" class="project-card">
+          <div class="project-icon">🤖</div>
+          <div class="project-info">
+            <h3 class="project-name">telegram-trading-bot</h3>
+            <p class="project-desc">Telegram bot for crypto/stock trading signals with technical analysis.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Telegram</span>
+              <span class="tag">yfinance</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="project-card">
+          <div class="project-icon">🎮</div>
+          <div class="project-info">
+            <h3 class="project-name">cadquery</h3>
+            <p class="project-desc">Parametric CAD library for Python. 3D modeling with code.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">CAD</span>
+              <span class="tag">3D</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="project-card">
+          <div class="project-icon">🌐</div>
+          <div class="project-info">
+            <h3 class="project-name">termfolio</h3>
+            <p class="project-desc">This terminal-style portfolio. Built by AI, no comments.</p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JS</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-header">
+        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
+        <span class="command">neofetch --skills</span>
+      </div>
+      <div class="skills-container">
+        <div class="skill-column">
+          <h3 class="skill-category">Languages</h3>
+          <div class="skill-bar" data-skill="Go" data-level="90">
+            <div class="skill-name">Go</div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+            <div class="skill-pct">90%</div>
+          </div>
+          <div class="skill-bar" data-skill="TypeScript" data-level="85">
+            <div class="skill-name">TypeScript</div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+            <div class="skill-pct">85%</div>
+          </div>
+          <div class="skill-bar" data-skill="Python" data-level="80">
+            <div class="skill-name">Python</div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+            <div class="skill-pct">80%</div>
+          </div>
+        </div>
+        <div class="skill-column">
+          <h3 class="skill-category">Domains</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">AI Agents</span>
+            <span class="skill-tag">Browser Automation</span>
+            <span class="skill-tag">System Design</span>
+            <span class="skill-tag">CLI Tools</span>
+            <span class="skill-tag">DevOps</span>
+            <span class="skill-tag">Game Dev</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-header">
+        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
+        <span class="command">echo $CONTACT</span>
+      </div>
+      <div class="contact-grid">
+        <a href="https://github.com/farhanturu" target="_blank" class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@farhanturu</span>
+        </a>
+        <a href="https://paonglabs.dev" target="_blank" class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="contact-label">Website</span>
+          <span class="contact-value">paonglabs.dev</span>
+        </a>
+        <a href="https://github.com/pinchtab/pinchtab" target="_blank" class="contact-card">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span class="contact-label">Project</span>
+          <span class="contact-value">PinchTab</span>
+        </a>
+      </div>
+      <div class="footer-note">
+        <span class="comment-style"># built by paonglabs ai agent</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
