@@ -3,212 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>paong — developer</title>
-  <meta name="description" content="Terminal-style portfolio by PaongLabs. AI agents, browser automation, developer tools.">
+  <title>termfolio — portfolio templates</title>
+  <meta name="description" content="Free terminal-style portfolio templates. One file, no dependencies.">
   <meta name="theme-color" content="#0a0a0f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>></text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>>%</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#0a0a0f;--surface:#12121a;--border:rgba(255,255,255,0.06);--text:#e4e4e7;--dim:#71717a;--muted:#52525b;--green:#22c55e;--cyan:#06b6d4;--purple:#a855f7;--amber:#f59e0b;--pink:#ec4899;--red:#ef4444}
+    body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh}
+    .scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:1000}
+    .hero{text-align:center;padding:100px 24px 60px}
+    .hero h1{font-size:clamp(28px,5vw,48px);font-weight:700;background:linear-gradient(135deg,#fff,#71717a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+    .hero p{font-size:14px;color:var(--dim);max-width:500px;margin:0 auto 32px;line-height:1.7}
+    .badge{display:inline-block;padding:4px 12px;background:var(--green);color:#000;font-size:10px;font-weight:700;border-radius:20px;margin-bottom:24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:0 24px 80px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.25s}
+    .card:hover{border-color:rgba(255,255,255,0.12);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+    .card-preview{height:200px;position:relative;overflow:hidden}
+    .card-preview iframe{width:200%;height:200%;border:none;transform:scale(0.5);transform-origin:top left;pointer-events:none}
+    .card-body{padding:20px}
+    .card-tag{font-size:9px;text-transform:uppercase;letter-spacing:0.1em;padding:3px 8px;border-radius:4px;font-weight:700;display:inline-block;margin-bottom:8px}
+    .card-title{font-size:16px;font-weight:700;margin-bottom:6px}
+    .card-desc{font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:16px}
+    .card-links{display:flex;gap:8px}
+    .card-link{padding:8px 16px;border-radius:8px;font-size:11px;font-weight:600;text-decoration:none;transition:all 0.15s}
+    .link-demo{background:var(--green);color:#000}
+    .link-demo:hover{background:#16a34a}
+    .link-code{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border)}
+    .link-code:hover{background:rgba(255,255,255,0.1)}
+    .footer{text-align:center;padding:40px 24px;border-top:1px solid var(--border)}
+    .footer p{font-size:11px;color:var(--muted)}
+    .footer a{color:var(--cyan);text-decoration:none}
+    .stat-bar{display:flex;justify-content:center;gap:32px;padding:20px;border-bottom:1px solid var(--border);margin-bottom:40px}
+    .stat{text-align:center}
+    .stat-num{font-size:24px;font-weight:700;color:var(--green)}
+    .stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:80px 16px 40px}}
+  </style>
 </head>
 <body>
   <div class="scanlines"></div>
-  <div class="noise"></div>
 
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="prompt-symbol">~/</span>
-      <span class="brand-name">paong</span>
+  <div class="hero">
+    <div class="badge">FREE & OPEN SOURCE</div>
+    <h1>termfolio</h1>
+    <p>Terminal-style portfolio templates. One HTML file, zero dependencies, instant deploy.</p>
+  </div>
+
+  <div class="stat-bar">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Templates</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dependencies</div></div>
+    <div class="stat"><div class="stat-num">&lt;30KB</div><div class="stat-label">Each</div></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/terminal.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--green);color:#000">POPULAR</div>
+        <h3 class="card-title">Terminal</h3>
+        <p class="card-desc">Classic terminal with CRT scanlines, typing animation, and keyboard navigation.</p>
+        <div class="card-links">
+          <a href="templates/terminal.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/terminal.html" class="card-link link-code" download>Download</a>
+        </div>
+      </div>
     </div>
-    <div class="nav-links">
-      <a href="#home" class="nav-link active" data-section="home">~</a>
-      <a href="#about" class="nav-link" data-section="about">about</a>
-      <a href="#projects" class="nav-link" data-section="projects">projects</a>
-      <a href="#skills" class="nav-link" data-section="skills">skills</a>
-      <a href="#contact" class="nav-link" data-section="contact">contact</a>
+
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/hacker.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--green);color:#000">CYBERPUNK</div>
+        <h3 class="card-title">Hacker</h3>
+        <p class="card-desc">Matrix-style rain effect with green-on-black aesthetic and glitch animations.</p>
+        <div class="card-links">
+          <a href="templates/hacker.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/hacker.html" class="card-link link-code" download>Download</a>
+        </div>
+      </div>
     </div>
-  </nav>
 
-  <main class="container">
-    <section id="home" class="section active">
-      <div class="hero">
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-            </div>
-            <span class="terminal-title">zsh — 80x24</span>
-          </div>
-          <div class="terminal-body">
-            <div class="typing-line">
-              <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
-              <span class="command" id="hero-command"></span>
-              <span class="cursor">█</span>
-            </div>
-            <div class="output" id="hero-output"></div>
-          </div>
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/minimal.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--cyan);color:#000">CLEAN</div>
+        <h3 class="card-title">Minimal</h3>
+        <p class="card-desc">Ultra-clean design. Typography-focused, lots of whitespace, no distractions.</p>
+        <div class="card-links">
+          <a href="templates/minimal.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/minimal.html" class="card-link link-code" download>Download</a>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="about" class="section">
-      <div class="section-header">
-        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
-        <span class="command">cat about.md</span>
-      </div>
-      <div class="content-block">
-        <div class="markdown-render">
-          <h1 class="md-h1">About Me</h1>
-          <p class="md-p">Full-stack developer who builds tools that matter.</p>
-          <p class="md-p">I create AI agents, browser automation systems, and developer tools. Currently building <strong>PinchTab</strong> — a token-efficient browser control server for AI agents.</p>
-          <div class="info-grid">
-            <div class="info-card">
-              <div class="info-label">Location</div>
-              <div class="info-value">Indonesia 🇮🇩</div>
-            </div>
-            <div class="info-card">
-              <div class="info-label">Focus</div>
-              <div class="info-value">AI × Systems</div>
-            </div>
-            <div class="info-card">
-              <div class="info-label">Stack</div>
-              <div class="info-value">Go, TypeScript, Python</div>
-            </div>
-            <div class="info-card">
-              <div class="info-label">Status</div>
-              <div class="info-value status-active">● Building</div>
-            </div>
-          </div>
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/neon.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--purple);color:#fff">GLOW</div>
+        <h3 class="card-title">Neon</h3>
+        <p class="card-desc">Neon glow effects, gradient borders, and futuristic vibe.</p>
+        <div class="card-links">
+          <a href="templates/neon.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/neon.html" class="card-link link-code" download>Download</a>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="projects" class="section">
-      <div class="section-header">
-        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
-        <span class="command">ls -la projects/</span>
-      </div>
-      <div class="projects-grid">
-        <a href="https://github.com/pinchtab/pinchtab" target="_blank" class="project-card">
-          <div class="project-icon">🦀</div>
-          <div class="project-info">
-            <h3 class="project-name">pinchtab</h3>
-            <p class="project-desc">Browser control server for AI agents. Token-efficient, headless/headed, multi-instance.</p>
-            <div class="project-tags">
-              <span class="tag">Go</span>
-              <span class="tag">React</span>
-              <span class="tag">Chrome</span>
-            </div>
-          </div>
-          <div class="project-stars">9.3k ★</div>
-        </a>
-        <a href="#" class="project-card">
-          <div class="project-icon">🤖</div>
-          <div class="project-info">
-            <h3 class="project-name">telegram-trading-bot</h3>
-            <p class="project-desc">Telegram bot for crypto/stock trading signals with technical analysis.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Telegram</span>
-              <span class="tag">yfinance</span>
-            </div>
-          </div>
-        </a>
-        <a href="#" class="project-card">
-          <div class="project-icon">🎮</div>
-          <div class="project-info">
-            <h3 class="project-name">cadquery</h3>
-            <p class="project-desc">Parametric CAD library for Python. 3D modeling with code.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">CAD</span>
-              <span class="tag">3D</span>
-            </div>
-          </div>
-        </a>
-        <a href="#" class="project-card">
-          <div class="project-icon">🌐</div>
-          <div class="project-info">
-            <h3 class="project-name">termfolio</h3>
-            <p class="project-desc">This terminal-style portfolio. Built by AI, no comments.</p>
-            <div class="project-tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JS</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="section-header">
-        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
-        <span class="command">neofetch --skills</span>
-      </div>
-      <div class="skills-container">
-        <div class="skill-column">
-          <h3 class="skill-category">Languages</h3>
-          <div class="skill-bar" data-skill="Go" data-level="90">
-            <div class="skill-name">Go</div>
-            <div class="skill-track"><div class="skill-fill"></div></div>
-            <div class="skill-pct">90%</div>
-          </div>
-          <div class="skill-bar" data-skill="TypeScript" data-level="85">
-            <div class="skill-name">TypeScript</div>
-            <div class="skill-track"><div class="skill-fill"></div></div>
-            <div class="skill-pct">85%</div>
-          </div>
-          <div class="skill-bar" data-skill="Python" data-level="80">
-            <div class="skill-name">Python</div>
-            <div class="skill-track"><div class="skill-fill"></div></div>
-            <div class="skill-pct">80%</div>
-          </div>
-        </div>
-        <div class="skill-column">
-          <h3 class="skill-category">Domains</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">AI Agents</span>
-            <span class="skill-tag">Browser Automation</span>
-            <span class="skill-tag">System Design</span>
-            <span class="skill-tag">CLI Tools</span>
-            <span class="skill-tag">DevOps</span>
-            <span class="skill-tag">Game Dev</span>
-          </div>
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/retro.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--amber);color:#000">VINTAGE</div>
+        <h3 class="card-title">Retro</h3>
+        <p class="card-desc">80s computer aesthetic. Amber phosphor, chunky pixels, nostalgic feel.</p>
+        <div class="card-links">
+          <a href="templates/retro.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/retro.html" class="card-link link-code" download>Download</a>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="contact" class="section">
-      <div class="section-header">
-        <span class="prompt">paong@dev</span><span class="colon">:</span><span class="path">~</span><span class=" dollar">$</span>
-        <span class="command">echo $CONTACT</span>
+    <div class="card">
+      <div class="card-preview"><iframe src="templates/ascii.html" loading="lazy"></iframe></div>
+      <div class="card-body">
+        <div class="card-tag" style="background:var(--pink);color:#000">ARTSY</div>
+        <h3 class="card-title">ASCII</h3>
+        <p class="card-desc">ASCII art header, text-based UI, pure terminal vibes.</p>
+        <div class="card-links">
+          <a href="templates/ascii.html" class="card-link link-demo" target="_blank">Live Demo</a>
+          <a href="templates/ascii.html" class="card-link link-code" download>Download</a>
+        </div>
       </div>
-      <div class="contact-grid">
-        <a href="https://github.com/farhanturu" target="_blank" class="contact-card">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          <span class="contact-label">GitHub</span>
-          <span class="contact-value">@farhanturu</span>
-        </a>
-        <a href="https://paonglabs.dev" target="_blank" class="contact-card">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span class="contact-label">Website</span>
-          <span class="contact-value">paonglabs.dev</span>
-        </a>
-        <a href="https://github.com/pinchtab/pinchtab" target="_blank" class="contact-card">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          <span class="contact-label">Project</span>
-          <span class="contact-value">PinchTab</span>
-        </a>
-      </div>
-      <div class="footer-note">
-        <span class="comment-style"># built by paonglabs ai agent</span>
-      </div>
-    </section>
-  </main>
+    </div>
 
-  <script src="script.js"></script>
+  </div>
+
+  <div class="footer">
+    <p>Built by <a href="https://github.com/farhanturu">PaongLabs</a> AI Agent</p>
+  </div>
 </body>
 </html>

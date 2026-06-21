@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCII Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Fira Code',monospace;background:#0c0c0c;color:#d4d4d4;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.container{max-width:640px;width:100%}
+.ascii-art{text-align:center;font-size:9px;line-height:1.15;color:#f472b6;margin-bottom:24px;white-space:pre;text-shadow:0 0 10px rgba(244,114,182,0.3)}
+.name{text-align:center;font-size:20px;font-weight:700;margin-bottom:4px}
+.subtitle{text-align:center;font-size:12px;color:#71717a;margin-bottom:24px}
+.box{border:1px solid #27272a;padding:20px;margin-bottom:16px}
+.box-title{font-size:10px;text-transform:uppercase;letter-spacing:0.15em;color:#f472b6;margin-bottom:12px}
+.line{font-size:12px;line-height:1.8;color:#a1a1aa}
+.line .hl{color:#f472b6}
+.line .cy{color:#22d3ee}
+.line .gr{color:#4ade80}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.contact-line{font-size:12px;color:#71717a;padding:8px 0;border-bottom:1px solid #1a1a1a}
+.contact-line:last-child{border-bottom:none}
+.contact-line a{color:#f472b6;text-decoration:none}
+.contact-line a:hover{text-decoration:underline}
+.ascii-border{color:#27272a;font-size:10px;text-align:center;margin:16px 0}
+.footer{text-align:center;font-size:10px;color:#27272a;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="container">
+<pre class="ascii-art">
+    ████████╗██╗  ██╗███████╗
+    ╚══██╔══╝██║  ██║██╔════╝
+       ██║   ███████║█████╗
+       ██║   ██╔══██║██╔══╝
+       ██║   ██║  ██║███████╗
+       ╚═╝   ╚═╝  ╚═╝╚══════╝
+</pre>
+  <div class="name">YOUR_NAME</div>
+  <div class="subtitle">full-stack developer // systems thinker</div>
+
+  <div class="box">
+    <div class="box-title">// about</div>
+    <div class="line">
+      I build <span class="hl">reliable systems</span> and <span class="cy">clean interfaces</span>.<br>
+      Focused on <span class="gr">AI agents</span>, <span class="hl">browser automation</span>,<br>
+      and tools that <span class="cy">developers love to use</span>.
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <div class="box-title">// skills</div>
+      <div class="line">
+        <span class="hl">></span> Go<br>
+        <span class="hl">></span> TypeScript<br>
+        <span class="hl">></span> Python<br>
+        <span class="hl">></span> Rust
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-title">// domains</div>
+      <div class="line">
+        <span class="cy">></span> AI / ML<br>
+        <span class="cy">></span> Systems<br>
+        <span class="cy">></span> Web<br>
+        <span class="cy">></span> DevOps
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">// projects</div>
+    <div class="line">
+      <span class="gr">pinchtab</span> — browser control for AI agents<br>
+      <span class="gr">termfolio</span> — terminal-style portfolios<br>
+      <span class="gr">project-x</span> — coming soon
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">// connect</div>
+    <div class="contact-line"><span class="hl">github</span> → <a href="https://github.com/yourname">github.com/yourname</a></div>
+    <div class="contact-line"><span class="hl">email</span> → <a href="mailto:you@email.com">you@email.com</a></div>
+    <div class="contact-line"><span class="hl">web</span> → <a href="https://yourname.dev">yourname.dev</a></div>
+  </div>
+
+  <div class="ascii-border">══════════════════════════════════════════════</div>
+  <div class="footer">built by paonglabs ai agent</div>
+</div>
+</body>
+</html>

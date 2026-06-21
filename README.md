@@ -1,201 +1,132 @@
 # termfolio
 
-> Terminal-style portfolio website with CRT scanline effects and typing animations.
+> Terminal-style portfolio templates. One HTML file, zero dependencies, instant deploy.
 
-![Terminal Portfolio](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML-5-orange?style=flat-square)
-![CSS](https://img.shields.io/badge/CSS-3-blue?style=flat-square)
-![JS](https://img.shields.io/badge/JavaScript-ES6-yellow?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square)
+![Templates](https://img.shields.io/badge/templates-6-blueviolet?style=flat-square)
+![Size](https://img.shields.io/badge/size-<30KB%20each-brightgreen?style=flat-square)
+![Deps](https://img.shields.io/badge/deps-0-orange?style=flat-square)
 
-## Features
+## Templates
 
-- **CRT Scanline Effect** — retro terminal aesthetic with subtle noise overlay
-- **Typing Animation** — rotating commands with realistic keystroke timing
-- **Keyboard Navigation** — press `1-5` to switch sections
-- **Animated Skill Bars** — smooth fill animations on view
-- **Responsive Design** — works on mobile and desktop
-- **Zero Dependencies** — pure HTML, CSS, and vanilla JS
-
-## Demo
-
-```
-paong@dev:~$ whoami
-paong — full-stack developer
-
-paong@dev:~$ cat mission.txt
-Build tools that matter.
-AI agents, browser automation, developer tools.
-```
-
-## Sections
-
-| Key | Section | Description |
-|-----|---------|-------------|
-| `1` | Home | Terminal with typing animation |
-| `2` | About | Developer profile and info |
-| `3` | Projects | Featured projects grid |
-| `4` | Skills | Languages and domains |
-| `5` | Contact | Social links |
+| Template | Vibe | Preview |
+|----------|------|---------|
+| **Terminal** | CRT scanlines, typing animation | [Demo](https://farhanturu.github.io/termfolio/templates/terminal.html) |
+| **Hacker** | Matrix rain, green-on-black | [Demo](https://farhanturu.github.io/termfolio/templates/hacker.html) |
+| **Minimal** | Clean, white, typography-focused | [Demo](https://farhanturu.github.io/termfolio/templates/minimal.html) |
+| **Neon** | Gradient borders, glow effects | [Demo](https://farhanturu.github.io/termfolio/templates/neon.html) |
+| **Retro** | 80s amber phosphor, pixel art | [Demo](https://farhanturu.github.io/termfolio/templates/retro.html) |
+| **ASCII** | Text art, terminal vibes | [Demo](https://farhanturu.github.io/termfolio/templates/ascii.html) |
 
 ## Quick Start
 
-### Option 1: Direct Open
-
 ```bash
-# Clone the repo
+# Clone
 git clone https://github.com/farhanturu/termfolio.git
 cd termfolio
 
-# Open in browser
-open index.html        # macOS
-xdg-open index.html    # Linux
-start index.html       # Windows
+# Open any template
+open templates/terminal.html
 ```
 
-### Option 2: Local Server
+Or download a single HTML file — no build step needed.
+
+## How to Customize
+
+### 1. Edit the HTML
+
+Open any `templates/*.html` file and replace:
+
+- `Your Name` → your name
+- `Full-Stack Developer` → your title
+- `github.com/yourname` → your GitHub
+- `you@email.com` → your email
+- `yourname.dev` → your website
+
+### 2. Change Colors
+
+Each template uses CSS variables or inline colors:
+
+```css
+/* Terminal template */
+--green: #22c55e;
+--cyan: #06b6d4;
+
+/* Neon template */
+background: linear-gradient(135deg, #6366f1, #a855f7);
+```
+
+### 3. Add Sections
+
+Copy an existing section block and modify the content.
+
+## Deploy to GitHub Pages
 
 ```bash
-# Python
-python3 -m http.server 8080
+# 1. Create repo on GitHub
+# 2. Push your code
+git remote add origin https://github.com/yourname/yourname.github.io.git
+git push -u origin main
 
-# Node.js
-npx serve .
-
-# PHP
-php -S localhost:8080
+# 3. Go to Settings → Pages → Deploy from main branch
+# 4. Your site is live at https://yourname.github.io
 ```
 
-Then open `http://localhost:8080`.
+## Deploy to Vercel
 
-### Option 3: VS Code Live Server
+```bash
+# 1. Push to GitHub
+# 2. Go to vercel.com/new
+# 3. Import your repo
+# 4. Deploy (zero config needed)
+```
 
-1. Install [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension
-2. Right-click `index.html` → "Open with Live Server"
+## Deploy to Netlify
+
+```bash
+# 1. Push to GitHub
+# 2. Go to app.netlify.com/drop
+# 3. Drag your repo folder
+# 4. Done
+```
 
 ## Project Structure
 
 ```
 termfolio/
-├── index.html      # Main HTML structure
-├── style.css       # All styles and animations
-├── script.js       # Typing effect and navigation
-└── README.md       # This file
+├── index.html              # Template gallery page
+├── README.md               # This file
+└── templates/
+    ├── terminal.html        # CRT terminal style
+    ├── hacker.html          # Matrix hacker style
+    ├── minimal.html         # Clean minimal style
+    ├── neon.html            # Neon glow style
+    ├── retro.html           # 80s retro style
+    └── ascii.html           # ASCII art style
 ```
-
-## Customization
-
-### Change Colors
-
-Edit the CSS variables in `style.css`:
-
-```css
-:root {
-  --green: #22c55e;      /* Primary accent */
-  --cyan: #06b6d4;       /* Secondary accent */
-  --purple: #a855f7;     /* Tertiary accent */
-  --bg: #0a0a0f;         /* Background */
-  --surface: #12121a;    /* Card background */
-}
-```
-
-### Change Commands
-
-Edit the `commands` array in `script.js`:
-
-```javascript
-const commands = [
-  { cmd: 'whoami', output: '<span class="highlight">Your Name</span> — your title' },
-  { cmd: 'cat mission.txt', output: 'Your mission statement here' },
-];
-```
-
-### Change Projects
-
-Edit the project cards in `index.html`:
-
-```html
-<a href="YOUR_URL" class="project-card">
-  <div class="project-icon">🚀</div>
-  <div class="project-info">
-    <h3 class="project-name">project-name</h3>
-    <p class="project-desc">Project description here.</p>
-    <div class="project-tags">
-      <span class="tag">Tag1</span>
-      <span class="tag">Tag2</span>
-    </div>
-  </div>
-</a>
-```
-
-### Add New Sections
-
-1. Add HTML section in `index.html`:
-```html
-<section id="newsection" class="section">
-  <div class="section-header">...</div>
-  <div class="content-block">...</div>
-</section>
-```
-
-2. Add nav link:
-```html
-<a href="#newsection" class="nav-link" data-section="newsection">new</a>
-```
-
-3. Add keyboard shortcut in `script.js`:
-```javascript
-if (e.key === '6') navigateTo('newsection');
-```
-
-## Keyboard Shortcuts
-
-| Key | Action |
-|-----|--------|
-| `1` | Go to Home |
-| `2` | Go to About |
-| `3` | Go to Projects |
-| `4` | Go to Skills |
-| `5` | Go to Contact |
-
-## Browser Support
-
-| Browser | Status |
-|---------|--------|
-| Chrome 90+ | ✅ Full support |
-| Firefox 88+ | ✅ Full support |
-| Safari 14+ | ✅ Full support |
-| Edge 90+ | ✅ Full support |
-
-## Performance
-
-- **HTML:** ~10 KB
-- **CSS:** ~9 KB
-- **JS:** ~3 KB
-- **Total:** ~22 KB (uncompressed)
-- **Load time:** <100ms on 3G
 
 ## Tech Stack
 
-- **HTML5** — Semantic markup
-- **CSS3** — Custom properties, Grid, Flexbox, Animations
-- **Vanilla JS** — ES6, no frameworks
+- HTML5
+- CSS3 (Custom Properties, Grid, Flexbox, Animations)
+- Vanilla JavaScript
+- Google Fonts (JetBrains Mono, Inter, Fira Code, etc.)
 
-## Contributing
+## Browser Support
 
-1. Fork the repo
-2. Create your branch (`git checkout -b feature/amazing`)
-3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing`)
-5. Open a Pull Request
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT
 
 ## Author
 
-**PaongLabs** — [GitHub](https://github.com/farhanturu)
+[PaongLabs](https://github.com/farhanturu) — Built by AI Agent
 
 ---
 
-*Built with love by PaongLabs AI Agent 🤖*
+*Each template is a single self-contained HTML file. Download, edit, deploy.*

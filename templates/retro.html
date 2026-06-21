@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retro Template</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'VT323',monospace;background:#1a1200;color:#ffb000;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.monitor{max-width:560px;width:100%;background:#0d0a00;border:3px solid #332800;border-radius:16px;padding:8px;box-shadow:0 0 60px rgba(255,176,0,0.1)}
+.screen{background:#0a0800;border-radius:12px;padding:32px;position:relative;overflow:hidden}
+.screen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);pointer-events:none}
+.title{font-family:'Press Start 2P',monospace;font-size:14px;text-align:center;margin-bottom:24px;color:#ffb000;text-shadow:0 0 10px rgba(255,176,0,0.5)}
+.divider{border:none;border-top:2px dashed #332800;margin:16px 0}
+.section{margin-bottom:16px}
+.label{font-size:12px;color:#665000;margin-bottom:4px;font-family:'Press Start 2P',monospace;font-size:8px}
+.value{font-size:20px;line-height:1.6;color:#ffb000}
+.value .hl{color:#ffcc00;text-shadow:0 0 8px rgba(255,204,0,0.4)}
+.value .dim{color:#665000}
+.pixel-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}
+.pixel{width:100%;aspect-ratio:1;background:#ffb000;opacity:0.8;border-radius:2px}
+.pixel:nth-child(odd){opacity:0.4}
+.pixel:nth-child(3n){opacity:1}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.link{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1a1200;border:2px solid #332800;color:#ffb000;text-decoration:none;font-size:16px;transition:all 0.15s}
+.link:hover{background:#332800;border-color:#ffb000;text-shadow:0 0 8px rgba(255,176,0,0.5)}
+.link::before{content:'>';color:#665000}
+.footer{text-align:center;margin-top:20px;font-size:10px;color:#332800;font-family:'Press Start 2P',monospace}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:0.95}}
+.screen{animation:flicker 0.1s infinite}
+</style>
+</head>
+<body>
+<div class="monitor">
+<div class="screen">
+  <div class="title">[ YOUR_NAME ]</div>
+
+  <div class="section">
+    <div class="label">CLASS</div>
+    <div class="value"><span class="hl">FULL-STACK DEVELOPER</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="label">STATS</div>
+    <div class="value">
+      STR: <span class="hl">████████░░</span> 80<br>
+      INT: <span class="hl">█████████░</span> 90<br>
+      DEX: <span class="hl">███████░░░</span> 70
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="label">INVENTORY</div>
+    <div class="value">
+      <span class="dim">[</span> TypeScript <span class="dim">]</span><br>
+      <span class="dim">[</span> Go <span class="dim">]</span><br>
+      <span class="dim">[</span> Python <span class="dim">]</span><br>
+      <span class="dim">[</span> React <span class="dim">]</span><br>
+      <span class="dim">[</span> Docker <span class="dim">]</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="label">QUEST LOG</div>
+    <div class="value">
+      <span class="dim">></span> Build AI agents<br>
+      <span class="dim">></span> Automate everything<br>
+      <span class="dim">></span> Ship fast, break nothing
+    </div>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/yourname" class="link" target="_blank">GITHUB</a>
+    <a href="mailto:you@email.com" class="link">EMAIL</a>
+    <a href="https://yourname.dev" class="link" target="_blank">WEBSITE</a>
+  </div>
+
+  <p class="footer">paonglabs ai agent</p>
+</div>
+</div>
+</body>
+</html>

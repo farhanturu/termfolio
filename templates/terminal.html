@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Template</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'JetBrains Mono',monospace;background:#0a0a0f;color:#e4e4e7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.terminal{background:#12121a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;width:100%;max-width:640px;overflow:hidden}
+.header{display:flex;align-items:center;padding:12px 16px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.06)}
+.dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.r{background:#ef4444}.y{background:#f59e0b}.g{background:#22c55e}
+.title{flex:1;text-align:center;font-size:11px;color:#52525b}
+.body{padding:24px;font-size:13px;line-height:1.8}
+.prompt{color:#22c55e}
+.colon{color:#71717a}
+.path{color:#06b6d4}
+.dollar{color:#71717a;margin-right:8px}
+.cmd{color:#e4e4e7}
+.cursor{animation:blink 1s step-end infinite;color:#22c55e}
+@keyframes blink{50%{opacity:0}}
+.output{margin-top:16px;color:#71717a;white-space:pre-wrap}
+.hl{color:#22c55e}
+.cy{color:#06b6d4}
+.pu{color:#a855f7}
+.am{color:#f59e0b}
+.section{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.04)}
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="header">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <span class="title">zsh — 80x24</span>
+  </div>
+  <div class="body">
+    <div><span class="prompt">you@dev</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span class="cmd">whoami</span></div>
+    <div class="output"><span class="hl">Your Name</span> — Full-Stack Developer</div>
+
+    <div class="section"><span class="prompt">you@dev</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span class="cmd">cat skills.json</span></div>
+    <div class="output">{<br>  "<span class="cy">languages</span>": ["Go", "TypeScript", "Python"],<br>  "<span class="cy">domains</span>": ["AI", "Web", "Systems"],<br>  "<span class="cy">status</span>": "<span class="hl">available for hire</span>"<br>}</div>
+
+    <div class="section"><span class="prompt">you@dev</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span class="cmd">ls projects/</span></div>
+    <div class="output"><span class="cy">project-a</span>  <span class="cy">project-b</span>  <span class="cy">project-c</span></div>
+
+    <div class="section"><span class="prompt">you@dev</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span class="cmd">echo $CONTACT</span></div>
+    <div class="output"><span class="am">github.com/yourname</span><br><span class="am">hello@yourname.dev</span></div>
+  </div>
+</div>
+</body>
+</html>
