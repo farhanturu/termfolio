@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradient Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Sora',sans-serif;background:#0a0a0f;color:#f1f5f9;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.4}
+.bg-orb.o1{width:400px;height:400px;background:#3b82f6;top:-100px;left:-100px;animation:float 8s ease-in-out infinite}
+.bg-orb.o2{width:350px;height:350px;background:#8b5cf6;bottom:-100px;right:-100px;animation:float 10s ease-in-out infinite reverse}
+.bg-orb.o3{width:250px;height:250px;background:#ec4899;top:50%;left:60%;animation:float 12s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.card{position:relative;z-index:1;width:100%;max-width:480px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:48px 40px;backdrop-filter:blur(20px)}
+.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;margin-bottom:24px;box-shadow:0 0 40px rgba(139,92,246,0.4)}
+.name{font-size:28px;font-weight:800;margin-bottom:4px}
+.role{font-size:14px;color:#94a3b8;margin-bottom:24px}
+.bio{font-size:14px;color:#94a3b8;line-height:1.8;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.stat{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:16px;text-align:center}
+.stat-num{font-size:22px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tag{padding:7px 14px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:8px;font-size:12px;font-weight:600;color:#a78bfa}
+.links{display:flex;gap:10px}
+.link{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;text-decoration:none;color:#f1f5f9;font-size:12px;font-weight:600;transition:all 0.2s}
+.link:hover{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.3);transform:translateY(-2px)}
+.link svg{width:16px;height:16px}
+.footer{text-align:center;margin-top:24px;font-size:10px;color:#3f3f46}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-orb o3"></div></div>
+<div class="card">
+  <div class="avatar">YN</div>
+  <h1 class="name">Your Name</h1>
+  <p class="role">Full-Stack Developer &amp; Designer</p>
+  <p class="bio">Building beautiful things for the web. Passionate about clean code, smooth animations, and delightful user experiences.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-lbl">Years</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-lbl">Projects</div></div>
+    <div class="stat"><div class="stat-num">10k+</div><div class="stat-lbl">Commits</div></div>
+  </div>
+  <div class="stack">
+    <span class="tag">React</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">Go</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Node.js</span>
+  </div>
+  <div class="links">
+    <a href="https://github.com/yourname" class="link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="mailto:you@email.com" class="link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+      Email
+    </a>
+    <a href="https://yourname.dev" class="link" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Site
+    </a>
+  </div>
+  <p class="footer">built by paonglabs ai agent</p>
+</div>
+</body>
+</html>

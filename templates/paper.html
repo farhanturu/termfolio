@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Source Serif 4',Georgia,serif;background:#f5f0e8;color:#2d2a24;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.paper{width:100%;max-width:520px;background:#fefcf8;border-radius:4px;padding:48px 44px;box-shadow:0 2px 24px rgba(0,0,0,0.08),0 0 0 1px rgba(0,0,0,0.03);position:relative}
+.paper::before{content:'';position:absolute;left:60px;top:0;bottom:0;width:1px;background:rgba(239,68,68,0.15)}
+.stamp{position:absolute;top:20px;right:24px;font-family:'Caveat',cursive;font-size:14px;color:rgba(239,68,68,0.4);transform:rotate(12deg);border:2px solid rgba(239,68,68,0.3);padding:4px 10px;border-radius:4px}
+.name{font-size:32px;font-weight:700;margin-bottom:4px;color:#1a1512}
+.role{font-family:'Caveat',cursive;font-size:20px;color:#8b7355;margin-bottom:28px}
+.divider{border:none;border-top:1px solid #e8dfd4;margin:24px 0}
+.bio{font-size:15px;color:#5a5248;line-height:2;margin-bottom:28px}
+.section-title{font-family:'Caveat',cursive;font-size:18px;color:#8b7355;margin-bottom:12px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.skill{padding:6px 14px;background:#fef8f0;border:1px solid #e8dfd4;border-radius:4px;font-size:13px;color:#5a5248}
+.contact-list{list-style:none}
+.contact-list li{padding:8px 0;border-bottom:1px dashed #e8dfd4;font-size:14px;color:#5a5248;display:flex;align-items:center;gap:10px}
+.contact-list li:last-child{border-bottom:none}
+.contact-list a{color:#8b4513;text-decoration:none;font-weight:600}
+.contact-list a:hover{text-decoration:underline}
+.footer-note{margin-top:32px;text-align:center;font-family:'Caveat',cursive;font-size:13px;color:#c4b8a8}
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="stamp">APPROVED</div>
+  <h1 class="name">Your Name</h1>
+  <p class="role">Full-Stack Developer &amp; Creative Thinker</p>
+  <hr class="divider">
+  <p class="bio">I build things that matter. Clean code, thoughtful design, and seamless experiences. Currently obsessed with AI agents and developer tooling.</p>
+  <hr class="divider">
+  <p class="section-title">What I Work With</p>
+  <div class="skills">
+    <span class="skill">TypeScript</span>
+    <span class="skill">React</span>
+    <span class="skill">Go</span>
+    <span class="skill">Python</span>
+    <span class="skill">PostgreSQL</span>
+    <span class="skill">Docker</span>
+  </div>
+  <hr class="divider">
+  <p class="section-title">How to Reach Me</p>
+  <ul class="contact-list">
+    <li>GitHub — <a href="https://github.com/yourname" target="_blank">github.com/yourname</a></li>
+    <li>Email — <a href="mailto:you@email.com">you@email.com</a></li>
+    <li>Website — <a href="https://yourname.dev" target="_blank">yourname.dev</a></li>
+  </ul>
+  <p class="footer-note">written with love by paonglabs ai agent</p>
+</div>
+</body>
+</html>
